@@ -1,0 +1,245 @@
+{
+  "format": 1,
+  "test": "locale pl compatibility [golden]: CLI parser, usage and error diagnosis are identical",
+  "baseline": "last core before locale",
+  "environment": {
+    "PATH": "/synthetic/bin:/usr/bin:/bin",
+    "HOME": "/Users/synthetic",
+    "USER": "synthetic",
+    "LOGNAME": "synthetic",
+    "SHELL": "/bin/sh",
+    "LANG": "C.UTF-8",
+    "TERM": "dumb"
+  },
+  "normalizations": {
+    "temporaryPaths": "Ścieżki katalogów tymczasowych tworzonych przez test (repozytorium, tempRoot rundy, katalog CLI; także po realpath) są zastąpione znacznikami <repo>, <temp>, <root>."
+  },
+  "entries": {
+    "argv [\"task.md\",\"--review-profile\",\"unknown\"]": {
+      "header": {
+        "status": 2,
+        "errors": [
+          "Opcja --review-profile wymaga wartości critical, critical-opus, standard albo economy.",
+          "Opcja --review-profile wymaga wartości critical, critical-opus, standard albo economy."
+        ]
+      },
+      "subtrees": {
+        "parsed": {
+          "sha256": "29ba55b463f58284c05607e847f379f054254ded4f76594786a891aa1a0b7811"
+        },
+        "stdout": {
+          "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "stderr": {
+          "sha256": "53d7a56c0d460061eaf12a244bfa7fa43c7b662b8c7fe97a5b431e6877692768"
+        }
+      }
+    },
+    "argv [\"task.md\",\"--unknown\"]": {
+      "header": {
+        "status": 2,
+        "errors": [
+          "Nieznana opcja: --unknown",
+          "Nieznana opcja: --unknown"
+        ]
+      },
+      "subtrees": {
+        "parsed": {
+          "sha256": "484ac27fdb77e7a373d1513eb10f9304a3f94d5333a12e8eaaaa9ff0964b6c27"
+        },
+        "stdout": {
+          "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "stderr": {
+          "sha256": "74a62ef8c6666297b2d5c79a9b09a96bc4c64e2f149f10dedbae89b3cda1e4f8"
+        }
+      }
+    },
+    "argv []": {
+      "header": {
+        "status": 2,
+        "errors": [
+          "Wymagana jest dokładnie jedna ścieżka zadania.",
+          "Wymagana jest dokładnie jedna ścieżka zadania."
+        ]
+      },
+      "subtrees": {
+        "parsed": {
+          "sha256": "bdae6c6854bab2f980d2910fb8e2792a5775c41e577aa796af5ecb0d3541d9fd"
+        },
+        "stdout": {
+          "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "stderr": {
+          "sha256": "c961835d9ecde4546da1a015f3699656494bca450cd8063137c251de29acee1f"
+        }
+      }
+    },
+    "argv [\"a.md\",\"b.md\"]": {
+      "header": {
+        "status": 2,
+        "errors": [
+          "Wymagana jest dokładnie jedna ścieżka zadania.",
+          "Wymagana jest dokładnie jedna ścieżka zadania."
+        ]
+      },
+      "subtrees": {
+        "parsed": {
+          "sha256": "bdae6c6854bab2f980d2910fb8e2792a5775c41e577aa796af5ecb0d3541d9fd"
+        },
+        "stdout": {
+          "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "stderr": {
+          "sha256": "c961835d9ecde4546da1a015f3699656494bca450cd8063137c251de29acee1f"
+        }
+      }
+    },
+    "argv [\"task.md\",\"--task-mode\",\"other\"]": {
+      "header": {
+        "status": 2,
+        "errors": [
+          "Opcja --task-mode wymaga wartości implementation albo analysis.",
+          "Opcja --task-mode wymaga wartości implementation albo analysis."
+        ]
+      },
+      "subtrees": {
+        "parsed": {
+          "sha256": "6af8d868d7f2f157abb030fa3bf44a24e3f7dc3c1b3e264b9e0a06c329908cc3"
+        },
+        "stdout": {
+          "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "stderr": {
+          "sha256": "2446060e2d770869b6be4715380b39b3e2d511eabc0380c4b8c3ec0d1a397e4a"
+        }
+      }
+    },
+    "argv [\"task.md\",\"--task-mode=analysis\",\"--task-mode=analysis\"]": {
+      "header": {
+        "status": 2,
+        "errors": [
+          "Opcję --task-mode można podać tylko raz.",
+          "Opcję --task-mode można podać tylko raz."
+        ]
+      },
+      "subtrees": {
+        "parsed": {
+          "sha256": "82706e45bfa2dbc6b2207f161c8512facbf7088ac91d6e669e78bc6fc80d753b"
+        },
+        "stdout": {
+          "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "stderr": {
+          "sha256": "417e77e0fec79c18249b4d9684a907c8cfc2c1fb6fb07dc6660a02ea98232593"
+        }
+      }
+    },
+    "argv [\"task.md\",\"--review-profile=standard\",\"--review-profile=economy\"]": {
+      "header": {
+        "status": 2,
+        "errors": [
+          "Opcję --review-profile można podać tylko raz.",
+          "Opcję --review-profile można podać tylko raz."
+        ]
+      },
+      "subtrees": {
+        "parsed": {
+          "sha256": "18f5279461e2c0f616ae71e946d5bfa49369d457e8458c735f9295259027fe84"
+        },
+        "stdout": {
+          "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "stderr": {
+          "sha256": "a2400a84d9e81f3875a3111f16545f0020ea04f3c00fafc2255f194ea37b8d27"
+        }
+      }
+    },
+    "argv [\"task.md\",\"--implementer-model\",\"bad model\"]": {
+      "header": {
+        "status": 2,
+        "errors": [
+          "Opcja --implementer-model wymaga pojedynczego identyfikatora (1–128 znaków ASCII: litery, cyfry, kropka, podkreślenie, myślnik; początek alfanumeryczny).",
+          "Opcja --implementer-model wymaga pojedynczego identyfikatora (1–128 znaków ASCII: litery, cyfry, kropka, podkreślenie, myślnik; początek alfanumeryczny)."
+        ]
+      },
+      "subtrees": {
+        "parsed": {
+          "sha256": "a139516e6050ae3c3e9a0808c9b300593fc549ba79293ad5cba970fa897a65e5"
+        },
+        "stdout": {
+          "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "stderr": {
+          "sha256": "fc12471ea630306714fcd01d4a42411bec6ee588e2a17583df7a7ddd0297879c"
+        }
+      }
+    },
+    "argv [\"task.md\",\"--implementer-model=a\",\"--implementer-model=b\"]": {
+      "header": {
+        "status": 2,
+        "errors": [
+          "Opcję --implementer-model można podać tylko raz.",
+          "Opcję --implementer-model można podać tylko raz."
+        ]
+      },
+      "subtrees": {
+        "parsed": {
+          "sha256": "028c07c6af3bb84c7e0ded11bba63a8dee6e6cba04cd07cadf9fa0032c29239b"
+        },
+        "stdout": {
+          "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "stderr": {
+          "sha256": "aa32973d89f2d9d7ee8f137f67444ffac89043c9e1a67a92f49b7caa5175ade4"
+        }
+      }
+    },
+    "argv [\"task.md\",\"--implementer-effort=bogus\"]": {
+      "header": {
+        "status": 2,
+        "errors": [
+          "Opcja --implementer-effort wymaga wartości medium, high, xhigh albo max.",
+          "Opcja --implementer-effort wymaga wartości medium, high albo xhigh."
+        ]
+      },
+      "subtrees": {
+        "parsed": {
+          "sha256": "2a1e3f55e40b119f995550eda14937db8c12fb8560fe912aca6d9d8f412910a6"
+        },
+        "stdout": {
+          "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "stderr": {
+          "sha256": "06a7521672710d48c129f91c23a8da83b40f04a30d938b8da8193b5bd8544db6"
+        }
+      }
+    },
+    "argv [\"task.md\",\"--implementer-effort=high\",\"--implementer-effort=max\"]": {
+      "header": {
+        "status": 2,
+        "errors": [
+          "Opcja --implementer-effort ma sprzeczne wartości high i max.",
+          "Opcja --implementer-effort wymaga wartości medium, high albo xhigh."
+        ]
+      },
+      "subtrees": {
+        "parsed": {
+          "sha256": "6b259d498ab9431a806530561370046deb767d5493670bd4a026ac66bdeb23aa"
+        },
+        "stdout": {
+          "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "stderr": {
+          "sha256": "e2b6c789d338093c869dd61a4455c8d1c01af496a0296d5c98085cb8308a41c6"
+        }
+      }
+    },
+    "formatErrorDiagnostic": {
+      "header": {
+        "text": "code=STOPPED | stage=workflow | error=Brak szczegółów. | resume=Usuń przyczynę i uruchom zadanie ponownie."
+      },
+      "subtrees": {}
+    }
+  }
+}

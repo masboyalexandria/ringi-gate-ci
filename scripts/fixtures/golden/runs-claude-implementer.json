@@ -1,0 +1,483 @@
+{
+  "format": 1,
+  "test": "run compatibility [golden]: full-run report and events of the default profile and the claude implementer profile are identical",
+  "baseline": "core with the claude implementer, before provider modules",
+  "environment": {
+    "PATH": "/synthetic/bin:/usr/bin:/bin",
+    "HOME": "/Users/synthetic",
+    "USER": "synthetic",
+    "LOGNAME": "synthetic",
+    "SHELL": "/bin/sh",
+    "LANG": "C.UTF-8",
+    "TERM": "dumb"
+  },
+  "normalizations": {
+    "durationMs": "Pola durationMs (zegar rzeczywisty procesów bramek) mają wartość 0.",
+    "dependencyMetadataFingerprint": "dependencyMetadata.fingerprint (SHA-256 z inode i mtime plików node_modules, które test tworzy w każdym przebiegu) ma wartość \"<sha256>\" po sprawdzeniu formatu.",
+    "temporaryPaths": "Ścieżki katalogów tymczasowych tworzonych przez test (repozytorium, tempRoot rundy, katalog CLI; także po realpath) są zastąpione znacznikami <repo>, <temp>, <root>.",
+    "runnerFingerprint": "Pole raportu runner (odcisk SHA-256 plików runnera, zmienia się z każdą zmianą kodu runnera; także w raporcie zdarzenia result i w raporcie partial) jest pominięte po sprawdzeniu formatu, jak w wersji sprzed tego pola.",
+    "ledgerHeadHash": "ledger.headHash w raporcie (SHA-256 ostatniej linii ledgera, którego zdarzenie fingerprints zawiera odcisk runnera; także w raporcie zdarzenia result i w raporcie partial) ma wartość \"<sha256>\" po sprawdzeniu formatu."
+  },
+  "entries": {
+    "domyślny: dry-run implementation": {
+      "header": {
+        "status": "DRY_RUN_OK",
+        "stage": null,
+        "code": null,
+        "taskMode": "implementation",
+        "rounds": 0,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "codex/gpt-6.1-sol/high",
+        "reviewerAttempts": "critical 0/2",
+        "events": 2
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "49b41344905d47722188fdf860ce994b0f76e7b65f381d5065cfb44aa0c50645",
+          "orderedSha256": "233c9b8cf00415bffce4d873869fd7502c22689b49ff3e20e0329a1097345a90"
+        },
+        "events": {
+          "sha256": "c19fac967086d1fd30c0889501cca4ad30da2e32a37dd0a8ede6387f7b68b741",
+          "orderedSha256": "8bb7826a8c25907ddfa17acd5fa1a3b38f62bd94f8483a61cf542dfdcdd47204"
+        }
+      }
+    },
+    "domyślny: dry-run analysis": {
+      "header": {
+        "status": "DRY_RUN_OK",
+        "stage": null,
+        "code": null,
+        "taskMode": "analysis",
+        "rounds": 0,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "codex/gpt-6.1-sol/high",
+        "reviewerAttempts": "critical 0/2",
+        "events": 2
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "8f75ee25ca340012d39be7bb3e63a9dad4012e100cc5550959273fe297e7d449",
+          "orderedSha256": "9f5cc2318a220f2dba598835744a6af64a1d1859a87ef0d68f648bf9010523aa"
+        },
+        "events": {
+          "sha256": "f71098d522c5fc493ba7dda2236fe5b99cb7be0f45bec753c1c9a23875e03d60",
+          "orderedSha256": "f310f89cfb8628aab676483115a7926dcfe9cc3348f8013d6131b462bae79834"
+        }
+      }
+    },
+    "domyślny: dry-run critical-opus/gpt-6-sol/max": {
+      "header": {
+        "status": "DRY_RUN_OK",
+        "stage": null,
+        "code": null,
+        "taskMode": "implementation",
+        "rounds": 0,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "codex/gpt-6-sol/max",
+        "reviewerAttempts": "critical-opus 0/1",
+        "events": 2
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "72fa6b56aceb2b24e271d1b1fe91d8a6994a6b76629437ec72dcaf3c7d74f063",
+          "orderedSha256": "5f9132ab897eb92b820c88e48cab54a89dbf8ee16225db6f4cc805722d9ae6ef"
+        },
+        "events": {
+          "sha256": "efcada2cb8d80f0c060d72b93b400d7ac844aa8db67ac082739afb696a5feabd",
+          "orderedSha256": "fdcf6e624ff0bd0ffc50e1788ab76345784b862d842f685c1d2c702ad989b698"
+        }
+      }
+    },
+    "domyślny: APPROVE z fallbackiem i korektą": {
+      "header": {
+        "status": "APPROVE",
+        "stage": null,
+        "code": null,
+        "taskMode": "implementation",
+        "rounds": 2,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "codex/gpt-6.1-sol/high",
+        "reviewerAttempts": "critical 3/2",
+        "events": 38
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "48011a3cae88e3f4aca7fd5c9922b3b7a1a937b7e741835e0dbadc76e1ee07f2",
+          "orderedSha256": "7efa2b472d4c094616df9f765e78b72511c44d2d14eb5afcb9da4ca1e22d0436"
+        },
+        "events": {
+          "sha256": "840e2b2ba05475d0f28073a278459f6651d660fb82cd944fdc3d61fdb3f90c0e",
+          "orderedSha256": "1488f0a3e6621bd2470c470567eec7b49b34b5a9abd9e37ac3c71dd39e0908a6"
+        }
+      }
+    },
+    "domyślny: APPROVE po odrzuceniu findingu przez wykonawcę": {
+      "header": {
+        "status": "APPROVE",
+        "stage": null,
+        "code": null,
+        "taskMode": "implementation",
+        "rounds": 2,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "codex/gpt-6.1-sol/high",
+        "reviewerAttempts": "critical 2/2",
+        "events": 36
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "f95d87307342120af6b0297d03915a59a8afcc28f1369811bebb7cb565274246",
+          "orderedSha256": "9004b7f25e64c79ab55eb72b2f8d91bf0839cf318c1779d22cf7d6a489174de6"
+        },
+        "events": {
+          "sha256": "a867352a4d7869178aa5a730964998db36ae36c353c9251e0cc3f402042bfaf8",
+          "orderedSha256": "225d71c90a6de514746d3510d30e4334f1f11676c37e52cf80f31c8df3e84123"
+        }
+      }
+    },
+    "domyślny: APPROVE docs-minor bez review": {
+      "header": {
+        "status": "APPROVE",
+        "stage": null,
+        "code": null,
+        "taskMode": "implementation",
+        "rounds": 1,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "codex/gpt-6.1-sol/high",
+        "reviewerAttempts": "null 0/undefined",
+        "events": 14
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "0fc249ca84b37b97d732d75c5dfa76089d0ad38ade031ae20fb5327a2a13e334",
+          "orderedSha256": "71cea506cd6d1954d3dbc07abd85c051b718d8a69ee60df695b66ee7d5c45657"
+        },
+        "events": {
+          "sha256": "9a7b3f817a1bd50b5fffc3c15f4e1f8a5d7560aef9cf96319b680b1835acd40e",
+          "orderedSha256": "4d3f5b8cc0036657865898b1520f32e1487dbe6f8565b1756d0b12dae241a958"
+        }
+      }
+    },
+    "domyślny: APPROVE analysis": {
+      "header": {
+        "status": "APPROVE",
+        "stage": null,
+        "code": null,
+        "taskMode": "analysis",
+        "rounds": 1,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "codex/gpt-6.1-sol/high",
+        "reviewerAttempts": "critical 1/2",
+        "events": 16
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "d7e76f163b11c1fa6f0b8c1e7bb5f32316098682d24029a88e2251d13216f3d7",
+          "orderedSha256": "67be3edf3e37ec8a006643a4b6acc267265db0561ce1853d7bb73837babee570"
+        },
+        "events": {
+          "sha256": "6aca50757a9030f5aba76667e629b03d85ed01b7b7e25c724ac4775be45ddc8f",
+          "orderedSha256": "45984fe47edd25df9ff6fb5d8ca0b9c17d0dbf092beddbf0f5bfe7dd9f26cb07"
+        }
+      }
+    },
+    "domyślny: STOPPED MAX_ROUNDS": {
+      "header": {
+        "status": "STOPPED",
+        "stage": "reviewer",
+        "code": "MAX_ROUNDS",
+        "taskMode": "implementation",
+        "rounds": 1,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "codex/gpt-6.1-sol/high",
+        "reviewerAttempts": "critical 1/2",
+        "events": 20
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "bbcb4c5e9a8cdce098e8d9f9ea727a5944b4ef5593e6ea3d74aa227b22ba7e65",
+          "orderedSha256": "803e22d56bb4c5f337ec5e3f36fbc047303f1aa1ae43249000184ae41636ce0b"
+        },
+        "events": {
+          "sha256": "cd0a9e047093b23bed027210698387bfcef5bf5972c12463236598b00463986d",
+          "orderedSha256": "7dcd2667bbfc5963c2a671032783fa645a22efb7fd1707bf079ac3e07e8219e3"
+        }
+      }
+    },
+    "domyślny: STOPPED INVALID_REVIEW_PROFILE": {
+      "header": {
+        "status": "STOPPED",
+        "stage": "preflight",
+        "code": "INVALID_REVIEW_PROFILE",
+        "taskMode": "implementation",
+        "rounds": 0,
+        "head": null,
+        "implementer": "codex/gpt-6.1-sol/high",
+        "reviewerAttempts": "invalid 0/0",
+        "events": 2
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "281921ca595793fc190da4b4e28d7d4ffdd071a58bb594e0abed81524a2370a9",
+          "orderedSha256": "5dde093ebef32b22f055ce3e9015239a6afe38905d6fd98f351f8fa08afaf6b9"
+        },
+        "events": {
+          "sha256": "ea1735c2cdf5d609b7427c3fe7f486446a26929967efc4065863966040cb79ab",
+          "orderedSha256": "e4c9c8402e7ea6379ed6a260c97c23888f64eb36e26bc595b3b0bc0aaca6fff9"
+        }
+      }
+    },
+    "domyślny: STOPPED INVALID_IMPLEMENTER_EFFORT": {
+      "header": {
+        "status": "STOPPED",
+        "stage": "preflight",
+        "code": "INVALID_IMPLEMENTER_EFFORT",
+        "taskMode": "implementation",
+        "rounds": 0,
+        "head": null,
+        "implementer": "codex/gpt-6.1-sol",
+        "reviewerAttempts": "critical 0/2",
+        "events": 2
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "67df545392e3fa993eaf4420b014721acbcec39c272ee43e173a10d697831b8e",
+          "orderedSha256": "a79be8b9f612ae2889805796e14da488dcdb35c0b74060caae892a780695ed8f"
+        },
+        "events": {
+          "sha256": "e6b0a4ab226d05207fa6c14eda99849b52113ea08254205cdbc9b0326a971618",
+          "orderedSha256": "2195568ad749780d408069350a46cc6e1ed0852a97412960f75abc642fe74681"
+        }
+      }
+    },
+    "claude-implementer: dry-run implementation": {
+      "header": {
+        "status": "DRY_RUN_OK",
+        "stage": null,
+        "code": null,
+        "taskMode": "implementation",
+        "rounds": 0,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "claude/claude-opus-5/high",
+        "reviewerAttempts": "critical 0/2",
+        "events": 2
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "01d0bdd05b0e04db11c82c8cc4b9ce7b7e13c4b5b77eebfdfee6af8d42409871",
+          "orderedSha256": "7c04644ffbcbba46c8ca49c0ea081fead23760704121408aac0237b4b5b8c9d2"
+        },
+        "events": {
+          "sha256": "42e7b85bbbd0c636404eff563f7630caf6aa66e760f4c76eac7dd8016620a178",
+          "orderedSha256": "4ba1a2017e0d724f412c251b58accd1d51a09a8bb8499de6ab8097a3aa143c05"
+        }
+      }
+    },
+    "claude-implementer: dry-run analysis": {
+      "header": {
+        "status": "DRY_RUN_OK",
+        "stage": null,
+        "code": null,
+        "taskMode": "analysis",
+        "rounds": 0,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "claude/claude-opus-5/high",
+        "reviewerAttempts": "critical 0/2",
+        "events": 2
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "5b671e2415de3bee1d1add4921819252d479f6ac50359ff0bacd7d216e8181f0",
+          "orderedSha256": "d37a80a582c9f2bfa87921659c6cc10566929e3ccc246cb29a21c98d904efc52"
+        },
+        "events": {
+          "sha256": "1a3f4c1722734e0ff39471d119196de0576644a82c79959b98c2abaac5ff4420",
+          "orderedSha256": "2d617a8db6e9f72ce9192bb63e4b795b596c5cfb708f82d9bba90ebaf096572d"
+        }
+      }
+    },
+    "claude-implementer: dry-run critical-opus/claude-fable-5/xhigh": {
+      "header": {
+        "status": "DRY_RUN_OK",
+        "stage": null,
+        "code": null,
+        "taskMode": "implementation",
+        "rounds": 0,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "claude/claude-fable-5/xhigh",
+        "reviewerAttempts": "critical-opus 0/1",
+        "events": 2
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "852157abedf9559b5673c089037ed630c48305d5c12629a8a7ccc285ed5a5d95",
+          "orderedSha256": "048af2b50ae41e80f0d5978e113950218ef6a891276e51fe5674210ca016bb43"
+        },
+        "events": {
+          "sha256": "a9bcc2ab59bcba74099b83af081101036669f4a919c2389a40fb5dd1eff85f04",
+          "orderedSha256": "d6f7b9a268e68e7bf3b21cabb1e715fb12d9e372a4f13ef70e06742b05108d1e"
+        }
+      }
+    },
+    "claude-implementer: APPROVE z fallbackiem i korektą": {
+      "header": {
+        "status": "APPROVE",
+        "stage": null,
+        "code": null,
+        "taskMode": "implementation",
+        "rounds": 2,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "claude/claude-opus-5/high",
+        "reviewerAttempts": "critical 3/2",
+        "events": 38
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "958c67b9531df6c88691dc217f467d98f15fb93914bc623d2bb530b69037b494",
+          "orderedSha256": "b997a05a7264e879fc123d25b9027d8be57950f9669c5f1ea853802beb054aa1"
+        },
+        "events": {
+          "sha256": "51fd6b60f82dc05be42f33466302b4b24cd090ac8c5f0f9869a419cc831fe3c8",
+          "orderedSha256": "c90008c3ee7b71486fd350c4b530f8be9e5364f04456c1620efc166c83b44548"
+        }
+      }
+    },
+    "claude-implementer: APPROVE po odrzuceniu findingu przez wykonawcę": {
+      "header": {
+        "status": "APPROVE",
+        "stage": null,
+        "code": null,
+        "taskMode": "implementation",
+        "rounds": 2,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "claude/claude-opus-5/high",
+        "reviewerAttempts": "critical 2/2",
+        "events": 36
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "00a999a6c69c4667b6c6516f93a654daf227338ffd10e33001ea6f7509cd8d3f",
+          "orderedSha256": "75496685a18863bb71acd0becb8078c3de753277600edffa0f37ac1698f02ae5"
+        },
+        "events": {
+          "sha256": "fae22faf437ef6ee2fe2d05268cc7cf5ded2a5dbe9cf79f80ad4348c6bf4a920",
+          "orderedSha256": "37e1f81e89dd22ced39ba03ba991fed8465fe74b2c216f7eaca0f95a1c063d53"
+        }
+      }
+    },
+    "claude-implementer: APPROVE docs-minor bez review": {
+      "header": {
+        "status": "APPROVE",
+        "stage": null,
+        "code": null,
+        "taskMode": "implementation",
+        "rounds": 1,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "claude/claude-opus-5/high",
+        "reviewerAttempts": "null 0/undefined",
+        "events": 14
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "586e71130cc2133ad961cfff88429d960d46d6a91c8374654f75a710bb260f25",
+          "orderedSha256": "260d80bdeb60bb6fa08c873216b6fe7f43c87f9f41c8ccf163598e62565b02c3"
+        },
+        "events": {
+          "sha256": "fbe130c262e9c5870b2888572e2666c6b78531cb1605655d6401f6cdc6a1a2e9",
+          "orderedSha256": "940f6be686ee135cfb690d3413b29c20cb350b6b2d08d68ab9c0574648f16ce4"
+        }
+      }
+    },
+    "claude-implementer: APPROVE analysis": {
+      "header": {
+        "status": "APPROVE",
+        "stage": null,
+        "code": null,
+        "taskMode": "analysis",
+        "rounds": 1,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "claude/claude-opus-5/high",
+        "reviewerAttempts": "critical 1/2",
+        "events": 16
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "63dd27de726112cefdccf58b9c75d1fdd74624277a4c10fa3017b1482bf29199",
+          "orderedSha256": "138d3a42ecd74b783948c5d67e448669bdea61c97f5ec69eda09723d31f75031"
+        },
+        "events": {
+          "sha256": "05c3a1845b7093f67f0d4ef85ff7f33972e731f5ec1625c273d808520b286ef7",
+          "orderedSha256": "c19a3091745ec3219d4a8b78adf0e26ed0e4b32d9970326cc3fde397a87106b7"
+        }
+      }
+    },
+    "claude-implementer: STOPPED MAX_ROUNDS": {
+      "header": {
+        "status": "STOPPED",
+        "stage": "reviewer",
+        "code": "MAX_ROUNDS",
+        "taskMode": "implementation",
+        "rounds": 1,
+        "head": "4b8b32cfe779d9e9e0e101b9093d7b56a8f42858",
+        "implementer": "claude/claude-opus-5/high",
+        "reviewerAttempts": "critical 1/2",
+        "events": 20
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "159240d167eaac3f0fa82a9a59edcb081307465e47ad8ab108f8f3c0b1518df2",
+          "orderedSha256": "3f3a0e7f7f9cc94f2455841dfc9f5788aedb22687a5d11661d74548bbc57c348"
+        },
+        "events": {
+          "sha256": "23eea7bc4067144bca9dcccd12c2b5a5aa0b57b2dece44e97acc2e4c139915c7",
+          "orderedSha256": "ed3d1ee9ecb634bb06568edf4f488040eccecfcd0a79e0903d5627357e425512"
+        }
+      }
+    },
+    "claude-implementer: STOPPED INVALID_REVIEW_PROFILE": {
+      "header": {
+        "status": "STOPPED",
+        "stage": "preflight",
+        "code": "INVALID_REVIEW_PROFILE",
+        "taskMode": "implementation",
+        "rounds": 0,
+        "head": null,
+        "implementer": "claude/claude-opus-5/high",
+        "reviewerAttempts": "invalid 0/0",
+        "events": 2
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "56a72dd51201d6941db9a870c172fdf9518ecaa7ab5dffeaad1bebe7cb2ef926",
+          "orderedSha256": "faaf6e71bde71cf3f7fea9be623a56125863d9ea909abc07d9c3dff5e6ab05c0"
+        },
+        "events": {
+          "sha256": "21ed91dca1448265c8978e3da0d54579dd37020ed3566e8620ff33ce464822fa",
+          "orderedSha256": "62da561522428958a4fe64794e810a0d5eeb4302059b54ebcf715658b94a08df"
+        }
+      }
+    },
+    "claude-implementer: STOPPED INVALID_IMPLEMENTER_EFFORT": {
+      "header": {
+        "status": "STOPPED",
+        "stage": "preflight",
+        "code": "INVALID_IMPLEMENTER_EFFORT",
+        "taskMode": "implementation",
+        "rounds": 0,
+        "head": null,
+        "implementer": "claude/claude-opus-5",
+        "reviewerAttempts": "critical 0/2",
+        "events": 2
+      },
+      "subtrees": {
+        "report": {
+          "sha256": "ca4e5aad9fa0ae59278413ad8ed96fd06923644d706fc54bbc868fcacc88b399",
+          "orderedSha256": "c5c914a0bfde539e2d4a772ca8d588a6ac36776de8cbfb26797280d4c6a17389"
+        },
+        "events": {
+          "sha256": "55b43f1069a08d9085e5ee8d3afbea053d87fb55263ebe61b3218fd732a78ac0",
+          "orderedSha256": "2e21f4e2d97358e7a027ff270155aadc6d10cbbf6e45f732ac5daa3de3cfac6e"
+        }
+      }
+    }
+  }
+}

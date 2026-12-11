@@ -1,0 +1,733 @@
+{
+  "format": 1,
+  "test": "adapter compatibility [golden]: codex and claude-reviewer argv, environment and results are unchanged",
+  "baseline": "core before the claude implementer",
+  "environment": {
+    "PATH": "/synthetic/bin:/usr/bin:/bin",
+    "HOME": "/Users/synthetic",
+    "USER": "synthetic",
+    "LOGNAME": "synthetic",
+    "SHELL": "/bin/sh",
+    "LANG": "C.UTF-8",
+    "TERM": "dumb"
+  },
+  "normalizations": {
+    "durationMs": "Pola durationMs (zegar rzeczywisty procesów bramek) mają wartość 0.",
+    "temporaryPaths": "Ścieżki katalogów tymczasowych tworzonych przez test (repozytorium, tempRoot rundy, katalog CLI; także po realpath) są zastąpione znacznikami <repo>, <temp>, <root>.",
+    "guardBin": "Pierwszy element PATH wywołania procesu (katalog guard-bin tworzony przy każdym wywołaniu) ma wartość <guard-bin>.",
+    "activityCallback": "Opcja procesu onActivityChunk (funkcja) jest pominięta."
+  },
+  "entries": {
+    "moduł dostawców": {
+      "header": {
+        "exports": [
+          "DEFAULT_IMPLEMENTER",
+          "DEFAULT_REVIEWER",
+          "DEFAULT_REVIEW_PROFILE",
+          "PROVIDERS",
+          "REVIEW_PROFILES",
+          "isValidModelId"
+        ]
+      },
+      "subtrees": {
+        "constants": {
+          "sha256": "09e8c46c6a99f3dc2e54648ad71dc7d569599e87ef3fa6b000c492afb5ff4422"
+        },
+        "shape": {
+          "sha256": "e8f3065d42ebee771cd30a49cf77406895d268b1da80a86466cfc603e6d605de"
+        }
+      }
+    },
+    "codex.implementer.processArgs": {
+      "header": {
+        "count": 48,
+        "first": [
+          "-a",
+          "never",
+          "-s",
+          "workspace-write",
+          "-m",
+          "gpt-6.1-sol",
+          "-C",
+          "/synthetic/repo",
+          "-c",
+          "model_reasoning_effort=\"medium\"",
+          "-c",
+          "sandbox_workspace_write.network_access=false",
+          "-c",
+          "allow_login_shell=false",
+          "exec",
+          "--ignore-user-config",
+          "--strict-config",
+          "--output-schema",
+          "/synthetic/run/codex-output-schema.json",
+          "--json",
+          "-o",
+          "/synthetic/run/round-1-codex.json",
+          "-"
+        ]
+      },
+      "subtrees": {
+        "outputs": {
+          "sha256": "3ab9ed0111aa41802761ce957ce5665aa725671be5289ebcbf5ad587b63fc287"
+        }
+      }
+    },
+    "codex.implementer.processEnvironment": {
+      "header": {
+        "count": 1,
+        "outputs": [
+          {
+            "PATH": "/synthetic/guard-bin:/usr/bin",
+            "HOME": "/synthetic/home",
+            "COREPACK_HOME": "/synthetic/corepack",
+            "COREPACK_ENABLE_NETWORK": "0",
+            "NPM_CONFIG_USERCONFIG": "/synthetic/npmrc"
+          }
+        ]
+      },
+      "subtrees": {}
+    },
+    "codex.implementer.sessionId": {
+      "header": {
+        "count": 5,
+        "outputs": [
+          "22222222-2222-4222-8222-222222222222",
+          "session-y",
+          "22222222-2222-4222-8222-222222222222",
+          {
+            "$undefined": true
+          },
+          {
+            "$undefined": true
+          }
+        ]
+      },
+      "subtrees": {}
+    },
+    "claude.reviewer.processArgs": {
+      "header": {
+        "count": 10,
+        "first": [
+          "-p",
+          "--safe-mode",
+          "--restricted",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--disable-slash-commands",
+          "--model",
+          "claude-fable-5",
+          "--effort",
+          "high",
+          "--permission-mode",
+          "dontAsk",
+          "--tools",
+          "Read,Glob,Grep",
+          "--output-format",
+          "json",
+          "--json-schema",
+          "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"v… (992 znaków)"
+        ]
+      },
+      "subtrees": {
+        "outputs": {
+          "sha256": "56c49edb28bc00043531cb266393949f63bde9d5d7503d93a336e3b07aeda2d0"
+        }
+      }
+    },
+    "claude.reviewer.processEnvironment": {
+      "header": {
+        "count": 1,
+        "outputs": [
+          {
+            "CI": "1",
+            "NO_COLOR": "1",
+            "PATH": "/synthetic/bin:/usr/bin:/bin",
+            "HOME": "/Users/synthetic",
+            "USER": "synthetic",
+            "LOGNAME": "synthetic",
+            "SHELL": "/bin/sh",
+            "LANG": "C.UTF-8",
+            "TERM": "dumb"
+          }
+        ]
+      },
+      "subtrees": {}
+    },
+    "claude.reviewer.reviewOutput": {
+      "header": {
+        "count": 4,
+        "outputs": [
+          {
+            "value": {
+              "verdict": "APPROVE",
+              "findings": [],
+              "checks": [
+                "odczyt diffu"
+              ],
+              "confirmedNoChanges": true
+            }
+          },
+          {
+            "text": "{\"verdict\":\"APPROVE\",\"findings\":[],\"checks\":[\"odczyt diffu\"],\"confirmedNoChanges\":true}"
+          },
+          {
+            "value": {
+              "verdict": "APPROVE",
+              "findings": [],
+              "checks": [
+                "odczyt diffu"
+              ],
+              "confirmedNoChanges": true
+            }
+          },
+          {
+            "$undefined": true
+          }
+        ]
+      },
+      "subtrees": {}
+    },
+    "claude.reviewer.fallbackReason": {
+      "header": {
+        "count": 5,
+        "outputs": [
+          "CAPACITY_UNAVAILABLE",
+          "MODEL_UNAVAILABLE",
+          "USAGE_LIMIT_EXHAUSTED",
+          {
+            "$undefined": true
+          },
+          {
+            "$undefined": true
+          }
+        ]
+      },
+      "subtrees": {}
+    },
+    "runCodexRound domyślny implementation runda 1": {
+      "header": {
+        "program": "codex",
+        "args": [
+          "-a",
+          "never",
+          "-s",
+          "workspace-write",
+          "-m",
+          "gpt-6.1-sol",
+          "-C",
+          "<repo>",
+          "-c",
+          "model_reasoning_effort=\"high\"",
+          "-c",
+          "sandbox_workspace_write.network_access=false",
+          "-c",
+          "allow_login_shell=false",
+          "exec",
+          "--ignore-user-config",
+          "--strict-config",
+          "--output-schema",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/codex-output-schema.json",
+          "--json",
+          "-o",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/round-1-codex.json",
+          "-"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "31857af27da0c3ad9f736ff2704e60df6eaed151b1b0e2bbe811fa405ac54082"
+        },
+        "outcome": {
+          "sha256": "45ceb455dff9ec6965ea71c160c70ff9ae3d205c343740b243f7f62a5e4cf870"
+        }
+      }
+    },
+    "runCodexRound domyślny implementation runda 2": {
+      "header": {
+        "program": "codex",
+        "args": [
+          "-a",
+          "never",
+          "-s",
+          "workspace-write",
+          "-m",
+          "gpt-6.1-sol",
+          "-C",
+          "<repo>",
+          "-c",
+          "model_reasoning_effort=\"high\"",
+          "-c",
+          "sandbox_workspace_write.network_access=false",
+          "-c",
+          "allow_login_shell=false",
+          "exec",
+          "resume",
+          "--ignore-user-config",
+          "--strict-config",
+          "--output-schema",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/codex-output-schema.json",
+          "--json",
+          "-o",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/round-2-codex.json",
+          "22222222-2222-4222-8222-222222222222",
+          "-"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "ab165bc20f8d9e46880610d4eda0ae208bb4170d2f1596c48f6f45f4c1939b56"
+        },
+        "outcome": {
+          "sha256": "45ceb455dff9ec6965ea71c160c70ff9ae3d205c343740b243f7f62a5e4cf870"
+        }
+      }
+    },
+    "runCodexRound domyślny analysis runda 1": {
+      "header": {
+        "program": "codex",
+        "args": [
+          "-a",
+          "never",
+          "-s",
+          "read-only",
+          "-m",
+          "gpt-6.1-sol",
+          "-C",
+          "<repo>",
+          "-c",
+          "model_reasoning_effort=\"high\"",
+          "-c",
+          "sandbox_workspace_write.network_access=false",
+          "-c",
+          "allow_login_shell=false",
+          "exec",
+          "--ignore-user-config",
+          "--strict-config",
+          "--output-schema",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/codex-output-schema.json",
+          "--json",
+          "-o",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/round-1-codex.json",
+          "-"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "61fe862abaff52bf9821f9da286dde5b5d48a9449681e96619124313046a5653"
+        },
+        "outcome": {
+          "sha256": "f62821c3d8555508e09a7bd10ac5a9655b30f5a00f42aa812ffd72772476ba2f"
+        }
+      }
+    },
+    "runCodexRound domyślny analysis runda 2": {
+      "header": {
+        "program": "codex",
+        "args": [
+          "-a",
+          "never",
+          "-s",
+          "read-only",
+          "-m",
+          "gpt-6.1-sol",
+          "-C",
+          "<repo>",
+          "-c",
+          "model_reasoning_effort=\"high\"",
+          "-c",
+          "sandbox_workspace_write.network_access=false",
+          "-c",
+          "allow_login_shell=false",
+          "exec",
+          "resume",
+          "--ignore-user-config",
+          "--strict-config",
+          "--output-schema",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/codex-output-schema.json",
+          "--json",
+          "-o",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/round-2-codex.json",
+          "22222222-2222-4222-8222-222222222222",
+          "-"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "682f6116377ceaa88cb6f827d2c900d07c7ad1fe5daf0e1b050163b85db3d830"
+        },
+        "outcome": {
+          "sha256": "da34a962857cb4e77c4733f2b229f3f2cf196f9056c26a703e2a4ee3b5e3d0ac"
+        }
+      }
+    },
+    "runCodexRound jawny implementation runda 1": {
+      "header": {
+        "program": "codex",
+        "args": [
+          "-a",
+          "never",
+          "-s",
+          "workspace-write",
+          "-m",
+          "gpt-6.1-sol",
+          "-C",
+          "<repo>",
+          "-c",
+          "model_reasoning_effort=\"high\"",
+          "-c",
+          "sandbox_workspace_write.network_access=false",
+          "-c",
+          "allow_login_shell=false",
+          "exec",
+          "--ignore-user-config",
+          "--strict-config",
+          "--output-schema",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/codex-output-schema.json",
+          "--json",
+          "-o",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/round-1-codex.json",
+          "-"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "31857af27da0c3ad9f736ff2704e60df6eaed151b1b0e2bbe811fa405ac54082"
+        },
+        "outcome": {
+          "sha256": "45ceb455dff9ec6965ea71c160c70ff9ae3d205c343740b243f7f62a5e4cf870"
+        }
+      }
+    },
+    "runCodexRound jawny implementation runda 2": {
+      "header": {
+        "program": "codex",
+        "args": [
+          "-a",
+          "never",
+          "-s",
+          "workspace-write",
+          "-m",
+          "gpt-6.1-sol",
+          "-C",
+          "<repo>",
+          "-c",
+          "model_reasoning_effort=\"high\"",
+          "-c",
+          "sandbox_workspace_write.network_access=false",
+          "-c",
+          "allow_login_shell=false",
+          "exec",
+          "resume",
+          "--ignore-user-config",
+          "--strict-config",
+          "--output-schema",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/codex-output-schema.json",
+          "--json",
+          "-o",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/round-2-codex.json",
+          "22222222-2222-4222-8222-222222222222",
+          "-"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "ab165bc20f8d9e46880610d4eda0ae208bb4170d2f1596c48f6f45f4c1939b56"
+        },
+        "outcome": {
+          "sha256": "45ceb455dff9ec6965ea71c160c70ff9ae3d205c343740b243f7f62a5e4cf870"
+        }
+      }
+    },
+    "runCodexRound jawny analysis runda 1": {
+      "header": {
+        "program": "codex",
+        "args": [
+          "-a",
+          "never",
+          "-s",
+          "read-only",
+          "-m",
+          "gpt-6.1-sol",
+          "-C",
+          "<repo>",
+          "-c",
+          "model_reasoning_effort=\"high\"",
+          "-c",
+          "sandbox_workspace_write.network_access=false",
+          "-c",
+          "allow_login_shell=false",
+          "exec",
+          "--ignore-user-config",
+          "--strict-config",
+          "--output-schema",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/codex-output-schema.json",
+          "--json",
+          "-o",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/round-1-codex.json",
+          "-"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "61fe862abaff52bf9821f9da286dde5b5d48a9449681e96619124313046a5653"
+        },
+        "outcome": {
+          "sha256": "f62821c3d8555508e09a7bd10ac5a9655b30f5a00f42aa812ffd72772476ba2f"
+        }
+      }
+    },
+    "runCodexRound jawny analysis runda 2": {
+      "header": {
+        "program": "codex",
+        "args": [
+          "-a",
+          "never",
+          "-s",
+          "read-only",
+          "-m",
+          "gpt-6.1-sol",
+          "-C",
+          "<repo>",
+          "-c",
+          "model_reasoning_effort=\"high\"",
+          "-c",
+          "sandbox_workspace_write.network_access=false",
+          "-c",
+          "allow_login_shell=false",
+          "exec",
+          "resume",
+          "--ignore-user-config",
+          "--strict-config",
+          "--output-schema",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/codex-output-schema.json",
+          "--json",
+          "-o",
+          "<repo>/.agent-review-loop/runs/e5b-base-rounds/round-2-codex.json",
+          "22222222-2222-4222-8222-222222222222",
+          "-"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "682f6116377ceaa88cb6f827d2c900d07c7ad1fe5daf0e1b050163b85db3d830"
+        },
+        "outcome": {
+          "sha256": "da34a962857cb4e77c4733f2b229f3f2cf196f9056c26a703e2a4ee3b5e3d0ac"
+        }
+      }
+    },
+    "runClaudeReview 0 domyślny/domyślny": {
+      "header": {
+        "program": "claude",
+        "args": [
+          "-p",
+          "--safe-mode",
+          "--restricted",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--disable-slash-commands",
+          "--model",
+          "claude-fable-5",
+          "--effort",
+          "high",
+          "--permission-mode",
+          "dontAsk",
+          "--tools",
+          "Read,Glob,Grep",
+          "--output-format",
+          "json",
+          "--json-schema",
+          "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"v… (992 znaków)"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "1337382b287bb9940896f91ff00803e3eb32ccbd06ce1b43732636872275eae6"
+        },
+        "outcome": {
+          "sha256": "ae4612615c3e50776ab4e7518ea6866e7057f2e40299e01f3095121be699d080"
+        }
+      }
+    },
+    "runClaudeReview 1 claude-fable-5/high": {
+      "header": {
+        "program": "claude",
+        "args": [
+          "-p",
+          "--safe-mode",
+          "--restricted",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--disable-slash-commands",
+          "--model",
+          "claude-fable-5",
+          "--effort",
+          "high",
+          "--permission-mode",
+          "dontAsk",
+          "--tools",
+          "Read,Glob,Grep",
+          "--output-format",
+          "json",
+          "--json-schema",
+          "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"v… (992 znaków)"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "1337382b287bb9940896f91ff00803e3eb32ccbd06ce1b43732636872275eae6"
+        },
+        "outcome": {
+          "sha256": "ae4612615c3e50776ab4e7518ea6866e7057f2e40299e01f3095121be699d080"
+        }
+      }
+    },
+    "runClaudeReview 2 claude-opus-5/xhigh": {
+      "header": {
+        "program": "claude",
+        "args": [
+          "-p",
+          "--safe-mode",
+          "--restricted",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--disable-slash-commands",
+          "--model",
+          "claude-opus-5",
+          "--effort",
+          "xhigh",
+          "--permission-mode",
+          "dontAsk",
+          "--tools",
+          "Read,Glob,Grep",
+          "--output-format",
+          "json",
+          "--json-schema",
+          "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"v… (992 znaków)"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "d0a6300ef7b682e0561d022dbd12796f1d1004232f148e8b89a36dc55346a1a7"
+        },
+        "outcome": {
+          "sha256": "ae4612615c3e50776ab4e7518ea6866e7057f2e40299e01f3095121be699d080"
+        }
+      }
+    },
+    "runClaudeReview 3 claude-opus-5/xhigh": {
+      "header": {
+        "program": "claude",
+        "args": [
+          "-p",
+          "--safe-mode",
+          "--restricted",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--disable-slash-commands",
+          "--model",
+          "claude-opus-5",
+          "--effort",
+          "xhigh",
+          "--permission-mode",
+          "dontAsk",
+          "--tools",
+          "Read,Glob,Grep",
+          "--output-format",
+          "json",
+          "--json-schema",
+          "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"v… (992 znaków)"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "d0a6300ef7b682e0561d022dbd12796f1d1004232f148e8b89a36dc55346a1a7"
+        },
+        "outcome": {
+          "sha256": "ae4612615c3e50776ab4e7518ea6866e7057f2e40299e01f3095121be699d080"
+        }
+      }
+    },
+    "runClaudeReview 4 claude-opus-5/high": {
+      "header": {
+        "program": "claude",
+        "args": [
+          "-p",
+          "--safe-mode",
+          "--restricted",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--disable-slash-commands",
+          "--model",
+          "claude-opus-5",
+          "--effort",
+          "high",
+          "--permission-mode",
+          "dontAsk",
+          "--tools",
+          "Read,Glob,Grep",
+          "--output-format",
+          "json",
+          "--json-schema",
+          "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"v… (992 znaków)"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "93cb40dc6f92ad39077a293c47780fbc6cee8d45982555ca77791ece2686f355"
+        },
+        "outcome": {
+          "sha256": "ae4612615c3e50776ab4e7518ea6866e7057f2e40299e01f3095121be699d080"
+        }
+      }
+    },
+    "runClaudeReview 5 claude-opus-5/medium": {
+      "header": {
+        "program": "claude",
+        "args": [
+          "-p",
+          "--safe-mode",
+          "--restricted",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--disable-slash-commands",
+          "--model",
+          "claude-opus-5",
+          "--effort",
+          "medium",
+          "--permission-mode",
+          "dontAsk",
+          "--tools",
+          "Read,Glob,Grep",
+          "--output-format",
+          "json",
+          "--json-schema",
+          "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"v… (992 znaków)"
+        ],
+        "cwd": "<repo>"
+      },
+      "subtrees": {
+        "call": {
+          "sha256": "9e15e10247a7621b0d9dcda940f0c86a206c1300aafe92d35672faefcadb7246"
+        },
+        "outcome": {
+          "sha256": "ae4612615c3e50776ab4e7518ea6866e7057f2e40299e01f3095121be699d080"
+        }
+      }
+    }
+  }
+}
